@@ -33,17 +33,17 @@
 }
 
 %new - (void)_hb_updateTintColorsAnimated:(BOOL)animated {
-	// Get the appearance settings from the top item on the stack. If it’s nil, use a standard
-	// HBAppearanceSettings with the defaults.
-	HBAppearanceSettings *appearanceSettings = ((UINavigationItem *)self.navigationItems.lastObject).hb_appearanceSettings ?: [[HBAppearanceSettings alloc] init];
+	NSArray *items = [self respondsToSelector:@selector(navigationItems)] ? [self navigationItems] : self.items;
+	HBAppearanceSettings *topSettings = ((UINavigationItem *)items.lastObject).hb_appearanceSettings;
 
-	// Set it on ourselves in case other things need it
+	// Barre jamais thémée par Cephei : on n'y touche pas
+	if (topSettings == nil && self.hb_appearanceSettings == nil) {
+		return;
+	}
+
+	HBAppearanceSettings *appearanceSettings = topSettings ?: [[HBAppearanceSettings alloc] init];
 	self.hb_appearanceSettings = appearanceSettings;
-
-	// Use the specified background color if one has been set, otherwise leave it unchanged (nil).
 	self.barTintColor = appearanceSettings.navigationBarBackgroundColor;
-
-	// Try the navigation bar tint color. If nil, use standard tint color (which could also be nil).
 	self.tintColor = [appearanceSettings.navigationBarTintColor ?: appearanceSettings.tintColor hb_colorWithDarkInterfaceVariant];
 }
 
