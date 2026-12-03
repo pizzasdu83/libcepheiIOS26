@@ -17,10 +17,13 @@ jobs:
 
       - name: Install dependencies
         run: brew install ldid dpkg make xz
-
+        
       - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          git clone --filter=blob:none https://github.com/theos/theos.git "$HOME/theos"
+          cd "$HOME/theos"
+          git checkout cc5b5c1845cdc308820cb650623d729bd0d88624
+          git submodule update --init --recursive
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Add private framework stubs
