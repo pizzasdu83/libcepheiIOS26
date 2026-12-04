@@ -45,6 +45,11 @@ jobs:
         run: |
           sed -i "" "s/^before-package:: sdk/# before-package:: sdk/" Makefile
 
+      - name: Patch Makefile
+        run: |
+          sed -i "" "s/^before-package:: sdk/# before-package:: sdk/" Makefile
+          sed -i "" "s/SUBPROJECTS += cfprefsd defaults/SUBPROJECTS += defaults/" Makefile
+
       - name: Build
         run: gmake package FINALPACKAGE=1
 
