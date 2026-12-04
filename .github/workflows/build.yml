@@ -24,6 +24,8 @@ jobs:
           cd "$HOME/theos"
           git checkout cc5b5c1845cdc308820cb650623d729bd0d88624
           git submodule update --init --recursive
+          git -C vendor/include fetch origin HEAD
+          git -C vendor/include checkout -q FETCH_HEAD
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Add private framework stubs
